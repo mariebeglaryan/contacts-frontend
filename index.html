@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacts Manager</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Contacts Manager</h1>
+        <button id="logoutBtn" class="btn btn-secondary hidden">Logout</button>
+      </header>
+
+      <section id="message" class="message hidden"></section>
+
+      <!-- AUTH -->
+      <section id="authSection" class="card">
+        <h2>Account</h2>
+
+        <div class="grid-2">
+          <form id="registerForm" class="form">
+            <h3>Register</h3>
+            <label>
+              Email
+              <input type="email" id="registerEmail" required />
+            </label>
+            <label>
+              Password
+              <input type="password" id="registerPassword" required minlength="6" />
+            </label>
+            <button class="btn" type="submit">Create account</button>
+          </form>
+
+          <form id="loginForm" class="form">
+            <h3>Login</h3>
+            <label>
+              Email
+              <input type="email" id="loginEmail" required />
+            </label>
+            <label>
+              Password
+              <input type="password" id="loginPassword" required minlength="6" />
+            </label>
+            <button class="btn" type="submit">Login</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- APP -->
+      <section id="appSection" class="hidden">
+        <section class="card">
+          <h2 id="formTitle">Create Contact</h2>
+
+          <form id="contactForm" class="form">
+            <input type="hidden" id="contactId" />
+
+            <label>
+              Name *
+              <input type="text" id="contactName" required />
+            </label>
+
+            <label>
+              Email
+              <input type="email" id="contactEmail" />
+            </label>
+
+            <label>
+              Phone
+              <input type="text" id="contactPhone" />
+            </label>
+
+            <label>
+              Notes
+              <textarea id="contactNotes" rows="3"></textarea>
+            </label>
+
+            <div class="row">
+              <button class="btn" type="submit" id="saveContactBtn">Save</button>
+              <button class="btn btn-secondary hidden" type="button" id="cancelEditBtn">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Your Contacts</h2>
+          <div id="contactsList" class="list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
